@@ -12,6 +12,7 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
+
 const messages = [];
 
 async function bot() {
