@@ -26,12 +26,18 @@ app.post("/ingest-pdf", upload.single("file"), async (req, res) => {
 app.post("/chat", async (req, res) => {
   const question = req.body?.question;
 
+  const source = req.body?.source ?? null;
+
+  if (source !== null && typeof source !== "string") {
+    return res.status(400).json({ error: "source must be a string" });
+  }
+
   if (typeof question !== "string" || !question.trim()) {
     return res.status(400).json({ error: "question is required" });
   }
 
   try {
-    res.json(await answerQuestion(question.trim()));
+    res.json(await answerQuestion(question.trim(), source));
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "something went wrong" });
